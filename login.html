@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Skin Type Detector - Login / Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('skin.jpg.jpeg');
+            background-size: auto;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 55px;
+            color: white;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        .logo-area h2 {
+            font-size: 28px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo-area p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 60px;
+            padding: 5px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active-form {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            font-size: 15px;
+            color: white;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-group input:focus {
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .submit-btn:hover {
+            background: rgba(255, 255, 255, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back-home a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .back-home a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-family: monospace;
+        }
+        .toast-msg.show {
+            opacity: 1;
+        }
+
+        .error-msg {
+            color: #ffcccc;
+            font-size: 12px;
+            margin-top: 5px;
+            margin-left: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="glass-card">
+            <div class="logo-area">
+                <i class="fas fa-spa logo-icon"></i>
+                <h2>Skin Type Detector</h2>
+                <p>Your journey to healthy skin begins here</p>
+            </div>
+
+            <div class="toggle-buttons">
+                <button class="toggle-btn" id="loginToggleBtn">Login</button>
+                <button class="toggle-btn" id="registerToggleBtn">Sign Up</button>
+            </div>
+
+            <div id="loginForm" class="form-container">
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login →</button>
+                    <div id="loginError" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div id="registerForm" class="form-container">
+                <form id="registerFormElement">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Full name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Email address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-check-circle"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account →</button>
+                    <div id="registerError" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div class="back-home">
+                <a href="Home.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMessage" class="toast-msg"></div>
+
+    <script>
+        function showToast(message, duration = 2000) {
+            const toast = document.getElementById('toastMessage');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        function getUsers() {
+            const users = localStorage.getItem('skinAppUsers');
+            return users ? JSON.parse(users) : [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('skinAppUsers', JSON.stringify(users));
+        }
+
+        const loginFormContainer = document.getElementById('loginForm');
+        const registerFormContainer = document.getElementById('registerForm');
+        const loginToggle = document.getElementById('loginToggleBtn');
+        const registerToggle = document.getElementById('registerToggleBtn');
+
+        function showLoginForm() {
+            loginFormContainer.classList.add('active-form');
+            registerFormContainer.classList.remove('active-form');
+            loginToggle.classList.add('active');
+            registerToggle.classList.remove('active');
+        }
+
+        function showRegisterForm() {
+            registerFormContainer.classList.add('active-form');
+            loginFormContainer.classList.remove('active-form');
+            registerToggle.classList.add('active');
+            loginToggle.classList.remove('active');
+        }
+
+        loginToggle.addEventListener('click', showLoginForm);
+        registerToggle.addEventListener('click', showRegisterForm);
+
+        const preferredMode = sessionStorage.getItem('preferredAuthMode');
+        if (preferredMode === 'register') {
+            showRegisterForm();
+            sessionStorage.removeItem('preferredAuthMode');
+        } else if (preferredMode === 'login') {
+            showLoginForm();
+            sessionStorage.removeItem('preferredAuthMode');
+        } else {
+            showLoginForm();
+        }
+
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!email || !password) {
+                errorDiv.textContent = 'Please fill all fields';
+                return;
+            }
+
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                sessionStorage.setItem('currentUser', user.name);
+                sessionStorage.setItem('justLoggedIn', 'true');
+                showToast(`✅ Welcome back, ${user.name}!`);
+                setTimeout(() => {
+                    window.location.href = 'WELCOME Page.html';
+                }, 800);
+            } else {
+                errorDiv.textContent = 'Invalid email or password';
+                showToast('❌ Login failed. Check your credentials.', 1500);
+            }
+        });
+
+        document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const errorDiv = document.getElementById('registerError');
+
+            if (!name || !email || !password || !confirmPassword) {
+                errorDiv.textContent = 'Please fill all fields';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match';
+                return;
+            }
+
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                errorDiv.textContent = 'Email already registered';
+                return;
+            }
+
+            users.push({ name, email, password });
+            saveUsers(users);
+
+            sessionStorage.setItem('justRegistered', 'true');
+            showToast('🎉 Account created! Please login.', 1800);
+
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            
+            setTimeout(() => {
+                showLoginForm();
+            }, 1500);
+        });
+
+        console.log('Login page loaded — Navigation connected to WELCOME Page.html');
+    </script>
+</body>
+</html>

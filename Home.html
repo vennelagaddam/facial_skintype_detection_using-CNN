@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Skin Type Detector - Home</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* BACKGROUND IMAGE: Replace 'your-image-name.jpg' with your actual image file name */
+            background-image: url('skin.jpg.jpeg');
+            background-size: auto;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Optional: subtle dark overlay to enhance text readability (adjust opacity as needed) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+
+        /* ========= NAVBAR with LOGIN/SIGNUP BUTTONS ========= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area .logo-icon {
+            font-size: 38px;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .logo-area h1 {
+            font-size: 28px;
+            color: white;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn i {
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.9);
+            color: #2511d4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main container - glassmorphism card with LIGHT BLUR */
+        .home-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .hero-logo {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .hero-card h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            color: #ffffff;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0 40px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 28px 20px;
+            width: 240px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .feature-item i {
+            font-size: 52px;
+            color: white;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .feature-item h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .info-text {
+            margin-top: 30px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-card {
+                padding: 30px 20px;
+            }
+            .hero-card h2 {
+                font-size: 32px;
+            }
+            .feature-grid {
+                gap: 20px;
+            }
+            .feature-item {
+                width: 200px;
+                padding: 22px 15px;
+            }
+            .nav-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .feature-item {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e2f;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+        .toast-msg.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-area">
+            <i class="fas fa-spa logo-icon"></i>
+            <h1>Skin Type Detector</h1>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="loginNavBtn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="nav-btn" id="signupNavBtn">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </button>
+        </div>
+    </div>
+
+    <div class="home-container">
+        <div class="hero-card">
+            <div class="hero-logo">
+                <i class="fas fa-spa"></i>
+            </div>
+            <h2>Discover Your Skin Identity</h2>
+            <p class="tagline">Advanced AI-powered skin analysis — know your skin type in seconds</p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="fas fa-microchip"></i>
+                    <h3>AI Analysis</h3>
+                    <p>Deep learning model detects oily, dry, combination or sensitive skin</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Instant Results</h3>
+                    <p>Upload a photo and get personalized results within seconds</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-prescription-bottle"></i>
+                    <h3>Smart Advice</h3>
+                    <p>Receive product recommendations & skincare routine tips</p>
+                </div>
+            </div>
+            
+            <p class="info-text">
+                <i class="fas fa-chart-line"></i> Trusted by 10,000+ users &nbsp;|&nbsp; 
+                <i class="fas fa-star"></i> 98% accuracy rate
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <i class="far fa-copyright"></i> 2025 Skin Type Detector — Your personal skin companion
+    </div>
+    
+    <div id="toastMessage" class="toast-msg">✨ Redirecting...</div>
+
+    <script>
+        function showToastMsg(message, duration = 1800) {
+            const toast = document.getElementById('toastMessage');
+            if (!toast) return;
+            toast.textContent = message || 'Loading...';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+        
+        function navigateToAuth(mode = 'login') {
+            if (mode === 'register') {
+                sessionStorage.setItem('preferredAuthMode', 'register');
+                showToastMsg('📝 Opening sign-up form...');
+            } else {
+                sessionStorage.setItem('preferredAuthMode', 'login');
+                showToastMsg('🔐 Opening login page...');
+            }
+            window.location.href = 'login.html';
+        }
+        
+        function isUserLoggedIn() {
+            const currentUser = sessionStorage.getItem('currentUser');
+            return currentUser && currentUser !== 'null' && currentUser !== '';
+        }
+        
+        function getCurrentUser() {
+            return sessionStorage.getItem('currentUser');
+        }
+        
+        const loginBtn = document.getElementById('loginNavBtn');
+        if (loginBtn) {
+            loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToAuth('login');
+            });
+        }
+        
+        const signupBtn = document.getElementById('signupNavBtn');
+        if (signupBtn) {
+            signupBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToAuth('register');
+            });
+        }
+        
+        (function checkAuthSuccess() {
+            const justLoggedIn = sessionStorage.getItem('justLoggedIn');
+            const justRegisteredFlag = sessionStorage.getItem('justRegistered');
+            
+            if (justLoggedIn === 'true') {
+                const user = getCurrentUser();
+                if (user) {
+                    showToastMsg(`✅ Login successful! Welcome back, ${user}.`, 2500);
+                } else {
+                    showToastMsg('✅ Login successful!', 2000);
+                }
+                sessionStorage.removeItem('justLoggedIn');
+            }
+            
+            if (justRegisteredFlag === 'true') {
+                showToastMsg('🎉 Account created successfully! You can now sign in.', 3000);
+                sessionStorage.removeItem('justRegistered');
+            }
+        })();
+        
+        const featureItems = document.querySelectorAll('.feature-item');
+        featureItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (isUserLoggedIn()) {
+                    showToastMsg('✨ Feature available in analyzer! Redirecting...', 1000);
+                    setTimeout(() => {
+                        window.location.href = 'WELCOME Page.html';
+                    }, 800);
+                } else {
+                    showToastMsg('Please login to unlock full features', 1200);
+                    setTimeout(() => {
+                        navigateToAuth('login');
+                    }, 600);
+                }
+            });
+        });
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.4)';
+                navbar.style.backdropFilter = 'blur(14px)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.15)';
+                navbar.style.backdropFilter = 'blur(12px)';
+            }
+        });
+        
+        console.log('Home page loaded — Navigation connected to login.html');
+    </script>
+</body>
+</html>
